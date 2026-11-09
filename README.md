@@ -339,31 +339,29 @@ Não há deploy da Release 1. Para produção: `DATABASE_URL` (PostgreSQL), `SES
 
 ---
 
-## 🎥 Demonstração
+## 🎥 Demonstração da Sprint 1
 
-Use GIFs e prints para mostrar o projeto em ação.
-
-> [!WARNING]
-> Dê preferência a hospedar suas imagens em um **CDN** (Content Delivery Network) ou no **GitHub Pages** para garantir que elas carreguem rapidamente e não quebrem. Saiba mais sobre o GitHub Pages clicando [aqui](https://github.com/joaopauloaramuni/joaopauloaramuni.github.io).
+O roteiro abaixo reproduz os fluxos avaliados na Sprint 1. Para a apresentação, execute-o com
+o backend, o frontend e o Mailtrap configurados. As credenciais devem permanecer somente no
+`.env` local.
 
 ### 📱 Aplicativo Mobile
 
 _Não se aplica na Release 1 (aplicação web). Se o grupo desenvolver uma versão mobile, adicione aqui GIFs e capturas de tela._
 
-### 🌐 Aplicação Web
+### 🌐 Fluxo funcional
 
-Para melhor visualização, as telas principais estão organizadas lado a lado.
+1. Acesse o painel como professor usando a conta de demonstração.
+2. Cadastre um aluno na mesma instituição do professor.
+3. Envie moedas informando quantidade e motivo.
+4. Confirme no Mailtrap os dois e-mails: confirmação para o professor e aviso para o aluno.
+5. Acesse o painel do aluno e mostre o saldo e o extrato do recebimento.
+6. Cadastre uma vantagem como empresa parceira e faça o resgate como aluno.
+7. Confirme no Mailtrap os e-mails do cupom para o aluno e para a empresa.
+8. Mostre a consulta do cupom pela empresa e o tratamento de saldo insuficiente.
 
-| Tela | Captura de Tela |
-| :---: | :---: |
-| **Login** | **Cadastro de Aluno** |
-| _Sua imagem aqui_ | _Sua imagem aqui_ |
-| **Cadastro de Empresa Parceira** | **Cadastro de Vantagem** |
-| _Sua imagem aqui_ | _Sua imagem aqui_ |
-| **Envio de Moedas (Professor)** | **Extrato (Aluno/Professor)** |
-| _Sua imagem aqui_ | _Sua imagem aqui_ |
-| **Catálogo e Troca de Vantagens** | **Cupom / E-mail de Troca** |
-| _Sua imagem aqui_ | _Sua imagem aqui_ |
+Para registrar a demonstração no repositório, adicione nesta seção o link do vídeo ou imagens
+geradas durante a aula. O código e os testes automatizados cobrem os mesmos cenários do roteiro.
 
 ### 💻 Exemplo de Saída no Terminal (para Back-end, API, CLI)
 

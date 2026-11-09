@@ -24,6 +24,12 @@ def send_coins(
         notificacao.send_email,
         notificacao.moeda_recebida(student.email, student.nome, professor.nome, shipment.quantidade, shipment.motivo),
     )
+    background.add_task(
+        notificacao.send_email,
+        notificacao.moeda_enviada(
+            professor.email, professor.nome, student.nome, shipment.quantidade, shipment.motivo
+        ),
+    )
     return shipment
 
 

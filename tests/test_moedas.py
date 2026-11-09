@@ -25,9 +25,13 @@ def test_envio_debita_professor_credita_aluno_e_avisa_por_email(client, outbox, 
     response = client.post(SEND, json={"aluno_id": student["id"], "quantidade": 100, "motivo": "Boa participação"})
     assert response.status_code == 201
     assert client.get("/api/extratos/professor").json()["saldo"] == 900
-    assert len(outbox) == 1
-    assert outbox[0]["To"] == student["email"]
-    assert "100" in outbox[0]["Subject"]
+    assert {message["To"] for message in outbox} == {student["email"], professor["email"]}
+    student_message = next(message for message in outbox if message["To"] == student["email"])
+    professor_message = next(message for message in outbox if message["To"] == professor["email"])
+    assert "100" in student_message["Subject"]
+    assert "Boa participação" in student_message.get_content()
+    assert "100" in professor_message["Subject"]
+    assert "Boa participação" in professor_message.get_content()
     client.post("/api/logout")
     login(client, student)
     statement = client.get("/api/extratos/aluno").json()

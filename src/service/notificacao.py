@@ -25,6 +25,15 @@ def moeda_recebida(to: str, aluno: str, professor: str, quantidade: int, motivo:
     )
 
 
+def moeda_enviada(to: str, professor: str, aluno: str, quantidade: int, motivo: str) -> EmailMessage:
+    return _message(
+        to,
+        f"Envio de {quantidade} moedas confirmado",
+        f"Olá, {professor}!\n\nSeu envio de {quantidade} moedas para o aluno {aluno} foi confirmado.\n"
+        f"Motivo: {motivo}\n",
+    )
+
+
 def cupom_aluno(to: str, aluno: str, vantagem: str, empresa: str, codigo: str) -> EmailMessage:
     return _message(
         to,
