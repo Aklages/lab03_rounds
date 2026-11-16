@@ -1,0 +1,23 @@
+@startuml sequencia-listar-vantagens
+title Sequencia - Listar vantagens para o aluno
+skinparam shadowing false
+autonumber
+
+actor Aluno
+participant "StudentPanel" as V
+participant "VantagemController" as C
+participant "Repository" as R
+
+Aluno -> V : abre painel do aluno
+V -> C : GET /vantagens
+C -> C : autentica usuario
+alt usuario nao e aluno ou empresa
+  C --> V : 403 acesso negado
+  V --> Aluno : exibe mensagem de erro
+else usuario autorizado
+  C -> R : list_advantages()
+  R --> C : vantagens com empresa e foto
+  C --> V : 200 lista de VantagemResponse
+  V --> Aluno : exibe foto, descricao e custo
+end
+@enduml
