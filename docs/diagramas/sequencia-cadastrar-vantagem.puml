@@ -1,0 +1,26 @@
+@startuml sequencia-cadastrar-vantagem
+title Sequencia - Cadastrar vantagem
+skinparam shadowing false
+autonumber
+
+actor "Empresa Parceira" as E
+participant "CompanyPanel" as V
+participant "VantagemController" as C
+participant "FotoService" as F
+participant "Repository/DB" as R
+
+E -> V : informa descricao, custo e foto
+V -> C : POST /vantagens (multipart/form-data)
+C -> C : autentica empresa
+alt descricao vazia, custo <= 0 ou foto invalida
+  C --> V : erro de validacao
+  V --> E : exibe mensagem
+else dados validos
+  C -> F : save_photo(foto)
+  F --> C : nome do arquivo
+  C -> R : salva Vantagem associada a empresa
+  R --> C : vantagem criada
+  C --> V : 201 VantagemResponse
+  V --> E : confirma cadastro
+end
+@enduml

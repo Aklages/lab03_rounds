@@ -6,6 +6,9 @@
 | `diagrama-de-classes.puml` | Diagrama de Classes |
 | `diagrama-de-componentes.puml` | Diagrama de Componentes |
 | `sequencia-enviar-moedas.puml` | Sequência do envio de moedas (apoio, Sprint 2/3) |
+| `sequencia-cadastrar-vantagem.puml` | Sequência do cadastro de vantagem (Sprint 2) |
+| `sequencia-listar-vantagens.puml` | Sequência da listagem de vantagens (Sprint 2) |
+| `sequencia-consultar-extrato.puml` | Sequência da consulta de extrato (Sprint 2) |
 | `sequencia-trocar-vantagem.puml` | Sequência da troca por vantagem (apoio, Sprint 2/3) |
 
 ## Como visualizar

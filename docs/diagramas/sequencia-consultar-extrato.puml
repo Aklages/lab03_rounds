@@ -1,0 +1,30 @@
+@startuml sequencia-consultar-extrato
+title Sequencia - Consultar extrato
+skinparam shadowing false
+autonumber
+
+actor Usuario
+participant "StudentPanel/ProfessorPanel" as V
+participant "MoedaController" as C
+participant "SemestreService" as S
+participant "Repository" as R
+
+Usuario -> V : solicita extrato
+V -> C : GET /extratos/{aluno|professor}
+C -> C : autentica e valida perfil
+alt perfil sem permissao
+  C --> V : 403 acesso negado
+  V --> Usuario : exibe mensagem de erro
+else aluno
+  C -> R : busca envios recebidos e trocas
+  R --> C : movimentacoes e saldo
+  C --> V : 200 ExtratoResponse
+  V --> Usuario : exibe saldo e historico
+else professor
+  C -> S : ensure_credited(professor)
+  S -> R : atualiza credito semestral se necessario
+  R --> C : envios realizados e saldo
+  C --> V : 200 ExtratoResponse
+  V --> Usuario : exibe saldo e historico
+end
+@enduml
